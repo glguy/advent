@@ -132,7 +132,7 @@ insert x (SmallSet y)
 delete :: Int -> SmallSet -> SmallSet
 delete x (SmallSet y)
   | inRange x = SmallSet (clearBit y x)
-  | otherwise = error ("Advent.SmallSet.insert: bad argument " ++ show x)
+  | otherwise = error ("Advent.SmallSet.delete: bad argument " ++ show x)
 
 -- | Check if a set contains an element
 --

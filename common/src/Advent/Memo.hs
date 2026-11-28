@@ -24,7 +24,7 @@ memo4 ::
   (a -> b -> c -> d -> e)
 memo4 = mup memo3
 
--- | Memoize a quaternary function on successive arguments.
+-- | Memoize a quinary function on successive arguments.
 -- Take care to exploit any partial evaluation.
 memo5 ::
   (HasTrie a, HasTrie b, HasTrie c, HasTrie d, HasTrie e) =>
@@ -32,7 +32,7 @@ memo5 ::
   (a -> b -> c -> d -> e -> f)
 memo5 = mup memo4
 
--- | Memoize a quaternary function on successive arguments.
+-- | Memoize a senary function on successive arguments.
 -- Take care to exploit any partial evaluation.
 memo6 ::
   (HasTrie a, HasTrie b, HasTrie c, HasTrie d, HasTrie e, HasTrie f) =>

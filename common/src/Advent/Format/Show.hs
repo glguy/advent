@@ -38,7 +38,8 @@ showFormat p fmt =
 showLiteral :: Char -> ShowS
 showLiteral x
   | x == '\n' = showString "%n"
-  | x `elem` "()&!*+%@" = showChar '%' . showChar x
+  | x == '\t' = showString "%t"
+  | x `elem` "()&!*+%@|" = showChar '%' . showChar x
   | otherwise = showChar x
 
 showToken :: Token -> String

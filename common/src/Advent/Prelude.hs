@@ -30,7 +30,7 @@ import GHC.Stack (HasCallStack)
 import Language.Haskell.TH (DecsQ, stringE)
 import Language.Haskell.TH.Quote (QuasiQuoter(..))
 
--- | Count the number of elements in a foldable value that satisfy a predicate.
+-- | Count the number of elements in a foldable value that equal an example.
 count :: (Foldable f, Eq a) => a -> f a -> Int
 count = countBy . (==)
 
@@ -151,7 +151,7 @@ times n f x
   | otherwise = times (n-1) f $! f x
 {-# INLINE times #-}
 
--- | Bind an argument through a function @n@.
+-- | Bind an argument through a function @n@ times.
 timesM :: Monad m => Int -> (a -> m a) -> a -> m a
 timesM n f x
   | n <= 0    = pure x
@@ -216,7 +216,8 @@ toDigits base x
     go xs n = case quotRem n base of
                 (n', digit) -> go (digit:xs) n'
 
--- | Efficient exponentiation using an associative operator
+-- | Efficient exponentiation using an associative operator.
+-- @n@ must be greater than 0.
 --
 -- >>> power (+) 1 10
 -- 10
@@ -256,10 +257,12 @@ multiline = QuasiQuoter {
         [] -> fail "empty multiline string??"
         x:xs
           | not (null x) -> fail "stuff on first line??"
-          | null xs      -> fail "empty multiline string??"
+          | null xs'     -> fail "empty multiline string??"
           | otherwise    -> stringE (unlines (map (drop n) xs))
           where
-            n = minimum (map (length . takeWhile (' '==)) xs)
+            -- ignore empty lines when computing indent
+            xs' = filter (not . null) xs
+            n = minimum (map (length . takeWhile (' '==)) xs')
 
 -- | Partial sums of a list.
 --
@@ -286,8 +289,8 @@ binSearchLargest p lo hi
   where
     mid = lo + (hi - lo) `div` 2
 
--- | Binary search for the largest value satisfying a predicate.
--- Finds the largest value when the predicate switches from True
+-- | Binary search for the smallest value satisfying a predicate.
+-- Finds the smallest value when the predicate switches from True
 -- to False. There should only be one such point in the range.
 binSearchSmallest ::
   (Int -> Bool) {- ^ predicate    -} ->

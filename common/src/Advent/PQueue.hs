@@ -97,7 +97,7 @@ viewWithPriority :: PQueue a -> Maybe (Int, a, PQueue a)
 viewWithPriority (PQ q) =
   do ((k,xs),q1) <- IntMap.minViewWithKey q
      case xs of
-       [] -> error "Advent.PQueue.view: Malformed queue"
+       [] -> error "Advent.PQueue.viewWithPriority: Malformed queue"
        [x] -> Just (k, x, PQ q1)
        x:xs -> let q2 = PQ (IntMap.insert k xs q1)
                in q2 `seq` Just (k,x,q2)

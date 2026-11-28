@@ -67,6 +67,7 @@ size (P v) = V.length v
 isValid :: KnownNat n => Permutation n -> Bool
 isValid p@(P v) =
   natVal p == fromIntegral n &&
+  V.all (\i -> 0 <= i && i < n) v &&
   V.and (V.update_ (V.replicate n False) v (V.replicate n True))
   where
     n = size p

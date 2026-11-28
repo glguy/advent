@@ -43,11 +43,11 @@ boundingBox t =
     go lox loy loz hix hiy hiz (C3 x y z : cs) =
         go (min lox x) (min loy y) (min loz z) (max hix x) (max hiy y) (max hiz z) cs
 
--- | Apply a function to the y and x coordinate
+-- | Apply a function to the x, y, and z coordinate
 mapCoord :: (Int -> Int) -> Coord3 -> Coord3
 mapCoord f (C3 x y z) = C3 (f x) (f y) (f z)
 
--- | Use a function pairwise on x and y coordinates of the two arguments
+-- | Use a function pairwise on x, y, and z coordinates of the two arguments
 zipCoord :: (Int -> Int -> Int) -> Coord3 -> Coord3 -> Coord3
 zipCoord f (C3 x1 y1 z1) (C3 x2 y2 z2) = C3 (f x1 x2) (f y1 y2) (f z1 z2)
 
