@@ -1231,7 +1231,7 @@ executable sln_2024_25
   import:              day
   main-is:             2024/25.hs
 
--- 2024 ---------------------------------------------------------------
+-- 2025 ---------------------------------------------------------------
 
 executable sln_2025_01
   import:              day
@@ -1285,3 +1285,11 @@ executable sln_2025_11
 executable sln_2025_12
   import:              day
   main-is:             2025/12.hs
+
+
+-- 2026 ---------------------------------------------------------------
+
+executable sln_2026_01
+  import:              day
+  build-depends:       containers
+  main-is:             2026/01.hs
