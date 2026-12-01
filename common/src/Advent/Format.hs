@@ -6,9 +6,9 @@ Copyright   : (c) Eric Mertens, 2018-2021
 License     : ISC
 Maintainer  : emertens@gmail.com
 
-Usage: @[format|<day> <format string>|]@
+Usage: @[format|<year> <day> <format string>|]@
 
-When day is specified as @0@ the quasiquoter returns a pure
+When year/day is replaced with @-@ the quasiquoter returns a pure
 parser function. Otherwise day uses command line arguments
 to find the input file and parses it as an IO action.
 
@@ -48,9 +48,9 @@ Structures:
 
     * @p|q@ combine alternatives @p@ and @q@
     * @(pq)@ group subpattern @pq@
-    * @p*@ zero-to-many repititions of @p@ as a '[]'
-    * @p+@ one-to-many repititions of @p@ as a '[]'
-    * @p&q@ zero-to-many repititions of @p@ separated by @q@ as a '[]'
+    * @p*@ zero-to-many repetitions of @p@ as a '[]'
+    * @p+@ one-to-many repetitions of @p@ as a '[]'
+    * @p&q@ zero-to-many repetitions of @p@ separated by @q@ as a '[]'
     * @p!@ returns the characters that matched pattern @p@ as a 'String'
 
 -}
