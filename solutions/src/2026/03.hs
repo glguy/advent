@@ -1,4 +1,4 @@
-{-# Language ImportQualifiedPost #-}
+{-# Language ImportQualifiedPost, BlockArguments #-}
 {-|
 Module      : Main
 Description : 3 3 solution
@@ -18,8 +18,8 @@ import Data.Map qualified as Map
 import Data.Set (Set)
 import Data.Set qualified as Set
 
-import Advent ( getInputMap )
-import Advent.Coord ( Coord(..), coordCol, turnLeft )
+import Advent ( getInputMap, countBy )
+import Advent.Coord ( Coord(..), coordRow, coordCol, turnRight )
 
 -- | >>> :main
 -- 309
@@ -27,27 +27,24 @@ import Advent.Coord ( Coord(..), coordCol, turnLeft )
 main :: IO ()
 main =
     do
-    input <- Map.keysSet . Map.filter ('#' ==) <$> getInputMap 2026 3
+    input <- getInputMap 2026 3
+    let trees = Map.keysSet (Map.filter ('#' ==) input)
 
-    let maxCol = maximum (map coordCol (toList input))
+    let countSquares =
+          countBy \(p, q) ->
+            let v = turnRight (q - p)
+            in Set.member (p + v) trees
+            && Set.member (q + v) trees
 
-    print (length [ ()
-                  | p <- toList input
-                  , dy <- [1..maxCol]
-                  , is_square input p (C dy 0)
-                  ])
+    print (countSquares
+      [ (p, q)
+      | p : qs <- tails (toList trees)
+      , q <- takeWhile (\x -> coordRow x == coordRow p) qs
+      ])
 
-    print (length [ ()
-                  | p : input' <- tails (toList input)
-                  , q <- input'
-                  , coordCol p < coordCol q -- avoids double counting
-                  , is_square input p (q - p)
-                  ])
-
-is_square :: Set Coord -> Coord -> Coord -> Bool
-is_square input p v =
-  Set.member (p + v)      input &&
-  Set.member (p + v')     input &&
-  Set.member (p + v + v') input
-  where
-    v' = turnLeft v
+    print (countSquares
+      [ (p, q)
+      | p : qs <- tails (toList trees)
+      , q <- qs
+      , coordCol p < coordCol q -- avoids double counting
+      ])
