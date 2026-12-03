@@ -1,12 +1,12 @@
 {-# Language QuasiQuotes, TemplateHaskell, ImportQualifiedPost #-}
 {-|
 Module      : Main
-Description : 2 2 solution
+Description : Day 2 solution
 Copyright   : (c) Eric Mertens, 2026
 License     : ISC
 Maintainer  : emertens@gmail.com
 
-<https://adventofcode.com/2026/2/2>
+<https://adventofcode.com/2026/day/2>
 
 -}
 module Main where

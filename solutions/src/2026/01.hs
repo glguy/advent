@@ -1,7 +1,7 @@
 {-# Language QuasiQuotes, TemplateHaskell, ImportQualifiedPost #-}
 {-|
 Module      : Main
-Description : Day DAY solution
+Description : Day 1 solution
 Copyright   : (c) Eric Mertens, 2026
 License     : ISC
 Maintainer  : emertens@gmail.com

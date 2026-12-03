@@ -1,12 +1,12 @@
 {-# Language ImportQualifiedPost, BlockArguments #-}
 {-|
 Module      : Main
-Description : 3 3 solution
+Description : Day 3 solution
 Copyright   : (c) Eric Mertens, 2026
 License     : ISC
 Maintainer  : emertens@gmail.com
 
-<https://adventofcode.com/2026/3/3>
+<https://adventofcode.com/2026/day/3>
 
 -}
 module Main where
