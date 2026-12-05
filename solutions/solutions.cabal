@@ -1307,3 +1307,7 @@ executable sln_2026_03
 executable sln_2026_04
   import:              day
   main-is:             2026/04.hs
+
+executable sln_2026_05
+  import:              day
+  main-is:             2026/05.hs
