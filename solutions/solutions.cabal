@@ -858,7 +858,7 @@ executable sln_2021_24
 executable sln_2021_24_sbv
   import:              day
   main-is:             2021/24_sbv.hs
-  build-depends:       sbv ^>= 13.3, containers
+  build-depends:       sbv, containers
 
 executable sln_2021_25
   import:              day
@@ -1316,3 +1316,8 @@ executable sln_2026_06
   import:              day
   build-depends:       containers
   main-is:             2026/06.hs
+
+executable sln_2026_07
+  import:              day
+  build-depends:       containers, sbv
+  main-is:             2026/07.hs
