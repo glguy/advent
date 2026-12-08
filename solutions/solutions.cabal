@@ -1321,3 +1321,7 @@ executable sln_2026_07
   import:              day
   build-depends:       containers, sbv
   main-is:             2026/07.hs
+
+executable sln_2026_08
+  import:              day
+  main-is:             2026/08.hs

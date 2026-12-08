@@ -1,0 +1,3 @@
+Seed: bdmwrvhq
+Password start: 1514
+Password length: 16
