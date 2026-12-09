@@ -8,6 +8,10 @@ Maintainer  : emertens@gmail.com
 
 <https://adventofcode.com/2026/day/8>
 
+>>> :main + "Seed: abcde\nPassword start: 60\nPassword length: 8\n"
+dceacbed
+edebcaac
+
 -}
 module Main where
 
@@ -28,8 +32,11 @@ main =
     go (start + 100000000000000)
 
 pickGen :: Int -> Int
-pickGen x = truncate ((1 + sqrt (1 + 8 * fromIntegral x)) / 2 :: Double)
--- (gen^2 - gen)/2 == x
+pickGen x = truncate ((sqrt (1 + 8 * fromIntegral x) - 1) / 2 :: Double)
+-- (gen^2 + gen)/2 == x
+
+genSize :: Int -> Int
+genSize x = x * (x + 1) `div` 2
 
 -- | Compute the character in the password string at a 0-based index
 compute :: String -> Int -> Char
@@ -37,9 +44,7 @@ compute seed i
   | i < length seed = seed !! i
   | otherwise = compute seed k
   where
-    -- The generation this index is contained in
+    -- The generations preceding this index
     gen = pickGen (i - length seed)
-    -- The index within the selected generation
-    j = i - length seed - (gen - 1) * gen `div` 2
     -- The index that this element is selected from
-    k = 2 * (gen - 1) - j
+    k = length seed + genSize gen + 2 * gen - i
